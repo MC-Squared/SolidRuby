@@ -34,8 +34,9 @@ require 'solidruby/primitives/polyhedron' # not tested
 require 'solidruby/csg_modifiers/csg_modifier'
 require 'solidruby/csg_modifiers/color'
 require 'solidruby/csg_modifiers/linear_extrude'
-require 'solidruby/csg_modifiers/rotate_extrude'
+require 'solidruby/csg_modifiers/offset'
 require 'solidruby/csg_modifiers/projection'
+require 'solidruby/csg_modifiers/rotate_extrude'
 
 require 'solidruby/csg_modelling/csg_modelling'
 require 'solidruby/csg_modelling/difference'
