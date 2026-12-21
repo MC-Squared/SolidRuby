@@ -14,7 +14,6 @@
 #    along with SolidRuby.  If not, see <http://www.gnu.org/licenses/>fre.
 
 $fn = 64
-require 'cgi'
 
 module SolidRuby
   include SolidRuby::BillOfMaterial
@@ -115,8 +114,8 @@ module SolidRuby
         File.open("output/#{res.class}_#{i}.scad", "w") do |file|
           file <<
             <<~ERROR
-               echo("--ERROR: #{e.message}");
-               echo("#{::CGI.escapeHTML(e.backtrace.last)}");
+               echo(#{escaped_scad_string("--ERROR: #{e.message}")});
+               echo(#{escaped_scad_string(e.backtrace.last)}");
                assert(false); // force stop rendering
                /*
                Full stack trace:
@@ -126,6 +125,11 @@ module SolidRuby
         end
       end
     end
+  end
+
+  private def escaped_scad_string(value)
+    escaped = value.to_s.gsub(/["\\]/) { |c| "\\#{c}" }.gsub("\n", '\n')
+    "\"#{escaped}\""
   end
 
   def get_classes_from_file(filename)
